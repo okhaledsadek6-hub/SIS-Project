@@ -1,0 +1,10 @@
+flowchart TD
+  A([Start]) --> B[Admin logs in]
+  B --> C[Open Students > Add student]
+  C --> D[Fill form]
+  D --> E{Valid data, unique username and email?}
+  E -- no --> F[Show validation error] --> D
+  E -- yes --> G[Create user account]
+  G --> H[Create student record with generated ID]
+  H --> I[Show in student list]
+  I --> J([End])

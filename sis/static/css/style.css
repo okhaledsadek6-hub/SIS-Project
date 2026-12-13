@@ -1,0 +1,4 @@
+.card { border: 0; border-radius: .75rem; }
+.navbar-brand { letter-spacing: .5px; }
+.table th { white-space: nowrap; }
+@media (max-width: 576px) { main.container { padding-left: .75rem; padding-right: .75rem; } }

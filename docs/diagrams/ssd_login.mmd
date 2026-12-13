@@ -1,0 +1,11 @@
+sequenceDiagram
+  actor U as User
+  participant S as Student Information System
+  U->>S: login(username, password)
+  alt valid credentials
+    S-->>U: dashboard for role
+  else invalid
+    S-->>U: error "Invalid username or password"
+  end
+  U->>S: logout()
+  S-->>U: login page

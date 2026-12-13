@@ -1,0 +1,53 @@
+classDiagram
+  direction LR
+  class User {
+    +int id
+    +String username
+    +String role
+    +String fullName
+    +String email
+    +login()
+    +logout()
+    +changePassword()
+  }
+  class Admin
+  class Instructor
+  class Student {
+    +String studentCode
+    +String department
+    +int level
+    +viewTranscript()
+    +registerCourse()
+  }
+  class Course {
+    +String code
+    +String title
+    +int credits
+    +int capacity
+    +String semester
+    +isFull() bool
+  }
+  class Enrollment {
+    +Date enrolledOn
+  }
+  class Grade {
+    +float coursework
+    +float midterm
+    +float finalExam
+    +total() float
+    +letter() String
+  }
+  class AttendanceRecord {
+    +Date sessionDate
+    +String status
+  }
+  User <|-- Admin
+  User <|-- Instructor
+  User <|-- Student
+  Instructor "1" --> "0..*" Course : teaches
+  Student "1" --> "0..*" Enrollment
+  Course "1" --> "0..*" Enrollment
+  Enrollment "1" --> "1" Grade
+  Enrollment "1" --> "0..*" AttendanceRecord
+  Admin ..> Student : manages
+  Admin ..> Course : manages

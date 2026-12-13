@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Attendance – {{ course.code }} {{ course.title }}</h3>
+<form method="get" class="row g-2 mb-3"><div class="col-auto"><input class="form-control" type="date" name="session_date" value="{{ session_date }}"></div>
+<div class="col-auto"><button class="btn btn-outline-primary">Load</button></div></form>
+<form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="session_date" value="{{ session_date }}">
+<div class="table-responsive"><table class="table bg-white align-middle"><thead><tr><th>ID</th><th>Student</th><th>Status</th></tr></thead>
+<tbody>{% for r in rows %}<tr><td>{{ r.student_code }}</td><td>{{ r.full_name }}</td>
+<td><select class="form-select form-select-sm" name="status_{{ r.enrollment_id }}">
+  <option value="">—</option>{% for s in statuses %}<option value="{{ s }}" {{ 'selected' if r.status == s }}>{{ s|capitalize }}</option>{% endfor %}</select></td></tr>
+{% else %}<tr><td colspan="3" class="text-center text-muted">No students enrolled.</td></tr>{% endfor %}</tbody></table></div>
+{% if rows %}<button class="btn btn-primary">Save attendance</button>{% endif %}
+</form>
+{% endblock %}

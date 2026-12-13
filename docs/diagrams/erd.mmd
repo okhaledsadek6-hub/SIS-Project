@@ -1,0 +1,52 @@
+erDiagram
+  USERS ||--o| STUDENTS : "has profile"
+  USERS ||--o{ COURSES : "teaches"
+  STUDENTS ||--o{ ENROLLMENTS : "registers"
+  COURSES ||--o{ ENROLLMENTS : "has"
+  ENROLLMENTS ||--|| GRADES : "receives"
+  ENROLLMENTS ||--o{ ATTENDANCE : "records"
+  USERS {
+    int id PK
+    string username UK
+    string password_hash
+    string role "admin|instructor|student"
+    string full_name
+    string email UK
+  }
+  STUDENTS {
+    int id PK
+    int user_id FK
+    string student_code UK
+    string department
+    int level
+    string phone
+    date birth_date
+  }
+  COURSES {
+    int id PK
+    string code UK
+    string title
+    int credits
+    int capacity
+    string semester
+    int instructor_id FK
+  }
+  ENROLLMENTS {
+    int id PK
+    int student_id FK
+    int course_id FK
+    date enrolled_on
+  }
+  GRADES {
+    int id PK
+    int enrollment_id FK
+    float coursework "0-20"
+    float midterm "0-30"
+    float final_exam "0-50"
+  }
+  ATTENDANCE {
+    int id PK
+    int enrollment_id FK
+    date session_date
+    string status "present|absent|late|excused"
+  }

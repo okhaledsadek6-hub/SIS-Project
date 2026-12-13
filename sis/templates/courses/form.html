@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-7">
+<div class="card shadow-sm"><div class="card-body">
+<h4>{{ 'Edit' if course else 'New' }} course</h4>
+<form method="post" class="row g-3"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+  <div class="col-md-4"><label class="form-label">Code</label><input class="form-control" name="code" value="{{ form.get('code','') }}" required></div>
+  <div class="col-md-8"><label class="form-label">Title</label><input class="form-control" name="title" value="{{ form.get('title','') }}" required></div>
+  <div class="col-md-4"><label class="form-label">Credits (1-6)</label><input class="form-control" type="number" min="1" max="6" name="credits" value="{{ form.get('credits','') }}" required></div>
+  <div class="col-md-4"><label class="form-label">Capacity</label><input class="form-control" type="number" min="1" name="capacity" value="{{ form.get('capacity','') }}" required></div>
+  <div class="col-md-4"><label class="form-label">Semester</label><input class="form-control" name="semester" value="{{ form.get('semester','Fall-2025') }}" required></div>
+  <div class="col-12"><label class="form-label">Instructor</label>
+    <select class="form-select" name="instructor_id"><option value="">— none —</option>
+    {% for i in instructors %}<option value="{{ i.id }}" {{ 'selected' if form.get('instructor_id')|string == i.id|string }}>{{ i.full_name }}</option>{% endfor %}</select></div>
+  <div class="col-12"><button class="btn btn-primary">Save</button> <a class="btn btn-link" href="{{ url_for('courses.index') }}">Cancel</a></div>
+</form></div></div></div></div>
+{% endblock %}

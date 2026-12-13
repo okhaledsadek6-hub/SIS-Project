@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Course registration</h3>
+{% if current_user.role == 'admin' %}
+<form method="get" class="row g-2 mb-3"><div class="col-md-6"><select class="form-select" name="student_id" onchange="this.form.submit()">
+  <option value="">— select a student —</option>
+  {% for s in students %}<option value="{{ s.id }}" {{ 'selected' if student and student.id == s.id }}>{{ s.student_code }} – {{ s.full_name }}</option>{% endfor %}
+</select></div></form>
+{% endif %}
+{% if student %}
+<p class="text-muted">{{ student.full_name }} · Credit hours: <b>{{ credits }}</b> / {{ max_credits }}</p>
+<div class="row g-4">
+<div class="col-lg-6"><h5>Available courses</h5>
+<ul class="list-group">
+{% for c in catalog %}
+<li class="list-group-item d-flex justify-content-between align-items-center">
+  <span>{{ c.code }} – {{ c.title }} <small class="text-muted">({{ c.credits }} cr · {{ c.enrolled }}/{{ c.capacity }})</small></span>
+  {% if c.id in enrolled_ids %}<span class="badge bg-success">Registered</span>
+  {% else %}<form method="post" action="{{ url_for('enrollments.register') }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    <input type="hidden" name="course_id" value="{{ c.id }}"><input type="hidden" name="student_id" value="{{ student.id }}">
+    <button class="btn btn-sm btn-primary" {{ 'disabled' if c.enrolled >= c.capacity }}>Register</button></form>{% endif %}
+</li>{% endfor %}</ul></div>
+<div class="col-lg-6"><h5>My registered courses</h5>
+<ul class="list-group">
+{% for c in mine %}
+<li class="list-group-item d-flex justify-content-between align-items-center"><span>{{ c.code }} – {{ c.title }}</span>
+  <form method="post" action="{{ url_for('enrollments.drop') }}" onsubmit="return confirm('Drop this course?')"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    <input type="hidden" name="course_id" value="{{ c.id }}"><input type="hidden" name="student_id" value="{{ student.id }}">
+    <button class="btn btn-sm btn-outline-danger">Drop</button></form></li>
+{% else %}<li class="list-group-item text-muted">No registered courses.</li>{% endfor %}</ul></div>
+</div>
+{% endif %}
+{% endblock %}

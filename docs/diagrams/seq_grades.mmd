@@ -1,0 +1,22 @@
+sequenceDiagram
+  actor I as Instructor
+  participant V as View (grades/course.html)
+  participant C as GradeController
+  participant EM as EnrollmentModel
+  participant GM as GradeModel
+  participant DB as SQLite
+  I->>V: edit marks, click "Save grades"
+  V->>C: POST /grades/course/id
+  C->>C: verify instructor owns the course
+  C->>EM: for_course(course_id)
+  EM-->>C: enrollments
+  loop each enrollment
+    C->>GM: save(enrollment_id, cw, mid, final)
+    GM->>GM: validate ranges (20/30/50)
+    GM->>DB: INSERT ... ON CONFLICT UPDATE
+  end
+  C-->>V: redirect with flash
+  V->>C: GET /grades/course/id
+  C->>GM: for_course(course_id)
+  GM->>GM: total + strategy.letter()
+  GM-->>V: rows with total and letter

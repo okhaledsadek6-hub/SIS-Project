@@ -1,0 +1,7 @@
+digraph COMM {
+  rankdir=TB; node [shape=box, fontname="Helvetica", fontsize=11, style="filled", fillcolor="#e8f0fe"]; edge [fontname="Helvetica", fontsize=10];
+  St [label=":Student", fillcolor="#fff3cd"]; V [label=":View"]; C [label=":EnrollmentController"]; AC [label=":AccessControl"]; M [label=":EnrollmentModel"]; DB [label=":SQLite", shape=cylinder];
+  St -> V [label="1: click Register"]; V -> C [label="2: POST /enrollment/register"]; C -> AC [label="3: roles_required()"];
+  C -> M [label="4: enroll(student, course)"]; M -> DB [label="5: SELECT / INSERT"]; M -> C [label="6: enrollment id | ValueError", style=dashed];
+  C -> V [label="7: flash + redirect", style=dashed]; V -> St [label="8: updated page", style=dashed];
+}

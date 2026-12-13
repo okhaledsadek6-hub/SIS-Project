@@ -1,0 +1,13 @@
+flowchart TD
+  A([Start]) --> B[Student logs in]
+  B --> C[Open Registration page]
+  C --> D[Choose a course]
+  D --> E{Already enrolled?}
+  E -- yes --> X[Show error] --> Z([End])
+  E -- no --> F{Seats available?}
+  F -- no --> X
+  F -- yes --> G{Credits + course credits <= 18?}
+  G -- no --> X
+  G -- yes --> H[Create enrollment and empty grade record]
+  H --> I[Show success message]
+  I --> Z

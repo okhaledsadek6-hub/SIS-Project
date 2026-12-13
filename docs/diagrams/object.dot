@@ -1,0 +1,10 @@
+digraph OBJ {
+  rankdir=TB; node [shape=record, fontname="Helvetica", fontsize=10, style=filled, fillcolor="#e8f0fe"]; edge [fontname="Helvetica", fontsize=9];
+  heba [label="{heba : Instructor|fullName = \"Dr. Heba Hamdy\"\lrole = \"instructor\"\l}"];
+  se [label="{se : Course|code = \"CSC3201\"\ltitle = \"Software Engineering\"\lcredits = 3\lcapacity = 30\l}"];
+  ahmed [label="{ahmed : Student|studentCode = \"20260001\"\ldepartment = \"Computer Science\"\llevel = 3\l}"];
+  enr [label="{enr1 : Enrollment|enrolledOn = 2026-12-11\l}"];
+  g [label="{g1 : Grade|coursework = 18\lmidterm = 25\lfinalExam = 42\ltotal() = 85  letter() = A-\l}"];
+  a [label="{a1 : AttendanceRecord|sessionDate = 2026-12-04\lstatus = \"present\"\l}"];
+  heba -> se [label="teaches"]; ahmed -> enr [label="registers"]; se -> enr [label="has"]; enr -> g [label="receives"]; enr -> a [label="records"];
+}

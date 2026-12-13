@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Grades – {{ course.code }} {{ course.title }}</h3>
+<form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+<div class="table-responsive"><table class="table bg-white align-middle">
+<thead><tr><th>ID</th><th>Student</th><th>Coursework /20</th><th>Midterm /30</th><th>Final /50</th><th>Total</th><th>Grade</th></tr></thead>
+<tbody>
+{% for r in rows %}
+<tr><td>{{ r.student_code }}</td><td>{{ r.full_name }}</td>
+<td><input class="form-control form-control-sm" type="number" step="0.5" min="0" max="20" name="cw_{{ r.enrollment_id }}" value="{{ r.coursework }}"></td>
+<td><input class="form-control form-control-sm" type="number" step="0.5" min="0" max="30" name="mid_{{ r.enrollment_id }}" value="{{ r.midterm }}"></td>
+<td><input class="form-control form-control-sm" type="number" step="0.5" min="0" max="50" name="fin_{{ r.enrollment_id }}" value="{{ r.final_exam }}"></td>
+<td>{{ r.total }}</td><td><span class="badge bg-primary">{{ r.letter }}</span></td></tr>
+{% else %}<tr><td colspan="7" class="text-center text-muted">No students enrolled.</td></tr>{% endfor %}
+</tbody></table></div>
+{% if rows %}<button class="btn btn-primary">Save grades</button>{% endif %}
+</form>
+{% endblock %}

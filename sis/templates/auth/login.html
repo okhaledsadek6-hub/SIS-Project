@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-5 col-lg-4">
+<div class="card shadow"><div class="card-body p-4">
+  <h4 class="mb-3 text-center">Sign in</h4>
+
+  <div class="mb-3">
+    <div class="form-label small text-muted mb-1">Choose role to sign in as:</div>
+    <div class="btn-group w-100" role="group" aria-label="Role quick fill">
+      <button type="button" class="btn btn-outline-primary btn-sm" onclick="fillRole('admin', 'admin123')">Admin</button>
+      <button type="button" class="btn btn-outline-primary btn-sm" onclick="fillRole('dr.heba', 'teach123')">Instructor</button>
+      <button type="button" class="btn btn-outline-primary btn-sm" onclick="fillRole('ahmed', 'student123')">Student</button>
+    </div>
+  </div>
+
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    <div class="mb-3">
+      <label class="form-label" for="role">Role</label>
+      <select class="form-select" id="role" name="role">
+        <option value="">Any role (by username)</option>
+        <option value="admin">Administrator</option>
+        <option value="instructor">Instructor</option>
+        <option value="student">Student</option>
+      </select>
+    </div>
+    <div class="mb-3"><label class="form-label" for="username">Username</label><input class="form-control" id="username" name="username" required autofocus></div>
+    <div class="mb-3"><label class="form-label" for="password">Password</label><input class="form-control" type="password" id="password" name="password" required></div>
+    <button class="btn btn-primary w-100">Login</button>
+  </form>
+</div></div></div></div>
+
+<script>
+function fillRole(username, password) {
+  document.getElementById("username").value = username;
+  document.getElementById("password").value = password;
+  const sel = document.getElementById("role");
+  if (username === "admin") sel.value = "admin";
+  else if (username === "dr.heba") sel.value = "instructor";
+  else if (username === "ahmed") sel.value = "student";
+}
+</script>
+{% endblock %}

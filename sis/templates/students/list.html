@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h3 class="mb-0">Students</h3>
+  <a class="btn btn-primary" href="{{ url_for('students.create') }}">+ Add student</a>
+</div>
+<form class="row g-2 mb-3" method="get"><div class="col-sm-8 col-md-6"><input class="form-control" name="q" value="{{ q }}" placeholder="Search by name, ID or department"></div>
+<div class="col-auto"><button class="btn btn-outline-primary">Search</button></div></form>
+<div class="table-responsive"><table class="table table-striped table-hover bg-white align-middle">
+<thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Level</th><th>Email</th><th class="text-end">Actions</th></tr></thead>
+<tbody>
+{% for s in students %}
+<tr><td>{{ s.student_code }}</td><td>{{ s.full_name }}</td><td>{{ s.department }}</td><td>{{ s.level }}</td><td>{{ s.email }}</td>
+<td class="text-end text-nowrap">
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('students.profile', student_id=s.id) }}">View</a>
+  <a class="btn btn-sm btn-outline-primary" href="{{ url_for('students.edit', student_id=s.id) }}">Edit</a>
+  <form class="d-inline" method="post" action="{{ url_for('students.delete', student_id=s.id) }}" onsubmit="return confirm('Delete this student?')">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}"><button class="btn btn-sm btn-outline-danger">Delete</button></form>
+</td></tr>
+{% else %}<tr><td colspan="6" class="text-center text-muted">No students found.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

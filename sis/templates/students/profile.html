@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm mb-4"><div class="card-body">
+  <h3>{{ student.full_name }} <small class="text-muted">{{ student.student_code }}</small></h3>
+  <div class="row"><div class="col-md-6">
+    <p class="mb-1"><b>Department:</b> {{ student.department }}</p>
+    <p class="mb-1"><b>Level:</b> {{ student.level }}</p>
+    <p class="mb-1"><b>Email:</b> {{ student.email }}</p></div>
+  <div class="col-md-6">
+    <p class="mb-1"><b>Phone:</b> {{ student.phone or '—' }}</p>
+    <p class="mb-1"><b>Birth date:</b> {{ student.birth_date or '—' }}</p>
+    <p class="mb-1"><b>GPA:</b> {{ '%.2f'|format(gpa) }}</p></div></div>
+  {% if current_user.role == 'admin' %}
+  <div class="mt-3"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('grades.student_transcript', student_id=student.id) }}">Transcript</a>
+  <a class="btn btn-sm btn-outline-primary" href="{{ url_for('attendance.student_attendance', student_id=student.id) }}">Attendance</a></div>
+  {% endif %}
+</div></div>
+<h5>Registered courses</h5>
+<div class="table-responsive"><table class="table bg-white"><thead><tr><th>Code</th><th>Title</th><th>Credits</th><th>Instructor</th></tr></thead>
+<tbody>{% for c in courses %}<tr><td>{{ c.code }}</td><td>{{ c.title }}</td><td>{{ c.credits }}</td><td>{{ c.instructor_name or 'TBA' }}</td></tr>
+{% else %}<tr><td colspan="4" class="text-muted text-center">None</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

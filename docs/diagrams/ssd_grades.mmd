@@ -1,0 +1,11 @@
+sequenceDiagram
+  actor I as Instructor
+  participant S as Student Information System
+  I->>S: openCourseGrades(courseId)
+  S-->>I: roster with current marks
+  I->>S: saveGrades(courseId, marks per student)
+  alt all marks valid
+    S-->>I: "Grades saved" with totals and letters
+  else invalid mark
+    S-->>I: error naming the student
+  end

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-7">
+<div class="card shadow-sm"><div class="card-body">
+<h4>{{ 'Edit' if student else 'New' }} student</h4>
+<form method="post" class="row g-3"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+  {% if not student %}
+  <div class="col-md-6"><label class="form-label">Username</label><input class="form-control" name="username" value="{{ form.get('username','') }}" required></div>
+  <div class="col-md-6"><label class="form-label">Password</label><input class="form-control" type="password" name="password" minlength="6" required></div>
+  {% endif %}
+  <div class="col-md-6"><label class="form-label">Full name</label><input class="form-control" name="full_name" value="{{ form.get('full_name','') }}" required></div>
+  <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" type="email" name="email" value="{{ form.get('email','') }}" required></div>
+  <div class="col-md-6"><label class="form-label">Department</label><input class="form-control" name="department" value="{{ form.get('department','') }}" required></div>
+  <div class="col-md-6"><label class="form-label">Level (1-5)</label><input class="form-control" type="number" min="1" max="5" name="level" value="{{ form.get('level','') }}" required></div>
+  <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" name="phone" value="{{ form.get('phone','') or '' }}"></div>
+  <div class="col-md-6"><label class="form-label">Birth date</label><input class="form-control" type="date" name="birth_date" value="{{ form.get('birth_date','') or '' }}"></div>
+  <div class="col-12"><button class="btn btn-primary">Save</button> <a class="btn btn-link" href="{{ url_for('students.index') }}">Cancel</a></div>
+</form></div></div></div></div>
+{% endblock %}

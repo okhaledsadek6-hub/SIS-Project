@@ -1,0 +1,11 @@
+sequenceDiagram
+  actor I as Instructor
+  participant S as Student Information System
+  I->>S: openAttendance(courseId, date)
+  S-->>I: roster with recorded statuses
+  I->>S: saveAttendance(courseId, date, statuses)
+  alt date valid
+    S-->>I: "Attendance saved"
+  else future / malformed date
+    S-->>I: error message
+  end

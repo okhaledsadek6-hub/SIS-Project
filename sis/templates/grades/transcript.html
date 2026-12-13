@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Transcript – {{ student.full_name }} <small class="text-muted">{{ student.student_code }}</small></h3>
+<p class="lead">GPA: <b>{{ '%.2f'|format(gpa) }}</b></p>
+<div class="table-responsive"><table class="table bg-white">
+<thead><tr><th>Code</th><th>Course</th><th>Credits</th><th>Coursework</th><th>Midterm</th><th>Final</th><th>Total</th><th>Grade</th></tr></thead>
+<tbody>{% for r in rows %}<tr><td>{{ r.code }}</td><td>{{ r.title }}</td><td>{{ r.credits }}</td><td>{{ r.coursework }}</td><td>{{ r.midterm }}</td><td>{{ r.final_exam }}</td><td>{{ r.total }}</td><td><span class="badge bg-primary">{{ r.letter }}</span></td></tr>
+{% else %}<tr><td colspan="8" class="text-center text-muted">No grades yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

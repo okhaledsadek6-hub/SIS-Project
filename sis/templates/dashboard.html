@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Welcome, {{ current_user.full_name }}</h2>
+{% if current_user.role == 'admin' %}
+  <div class="row g-3 mb-4">
+    {% for label, value in stats.items() %}
+    <div class="col-6 col-md-3"><div class="card text-center shadow-sm"><div class="card-body">
+      <div class="display-6">{{ value }}</div><div class="text-muted">{{ label }}</div></div></div></div>
+    {% endfor %}
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-primary" href="{{ url_for('students.create') }}">Add student</a>
+    <a class="btn btn-primary" href="{{ url_for('courses.create') }}">Add course</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('enrollments.index') }}">Register a student</a>
+  </div>
+{% elif current_user.role == 'instructor' %}
+  <h5>My courses</h5>
+  <div class="row g-3">
+  {% for c in courses %}
+    <div class="col-md-6 col-lg-4"><div class="card shadow-sm h-100"><div class="card-body">
+      <h6 class="card-title">{{ c.code }} – {{ c.title }}</h6>
+      <p class="text-muted mb-2">{{ c.enrolled }} / {{ c.capacity }} students · {{ c.semester }}</p>
+      <a class="btn btn-sm btn-primary" href="{{ url_for('grades.course_grades', course_id=c.id) }}">Grades</a>
+      <a class="btn btn-sm btn-outline-primary" href="{{ url_for('attendance.course_attendance', course_id=c.id) }}">Attendance</a>
+    </div></div></div>
+  {% else %}<p class="text-muted">No courses assigned yet.</p>{% endfor %}
+  </div>
+{% else %}
+  <div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="card text-center shadow-sm"><div class="card-body"><div class="display-6">{{ courses|length }}</div><div class="text-muted">Registered courses</div></div></div></div>
+    <div class="col-md-4"><div class="card text-center shadow-sm"><div class="card-body"><div class="display-6">{{ credits }}</div><div class="text-muted">Credit hours</div></div></div></div>
+    <div class="col-md-4"><div class="card text-center shadow-sm"><div class="card-body"><div class="display-6">{{ '%.2f'|format(gpa) }}</div><div class="text-muted">GPA</div></div></div></div>
+  </div>
+  <h5>My courses</h5>
+  <ul class="list-group">{% for c in courses %}<li class="list-group-item d-flex justify-content-between"><span>{{ c.code }} – {{ c.title }}</span><span class="text-muted">{{ c.instructor_name or 'TBA' }}</span></li>
+  {% else %}<li class="list-group-item text-muted">You are not registered in any course.</li>{% endfor %}</ul>
+{% endif %}
+{% endblock %}

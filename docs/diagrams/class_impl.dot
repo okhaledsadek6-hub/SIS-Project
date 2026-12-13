@@ -1,0 +1,37 @@
+digraph IMPL {
+  rankdir=TB; nodesep=0.2; ranksep=0.7; newrank=true; fontname="Helvetica";
+  node [shape=record, fontname="Helvetica", fontsize=10, style=filled]; edge [fontname="Helvetica", fontsize=9];
+  subgraph cluster_v { label="VIEW  (templates/)"; style=rounded; color="#6f42c1"; fontsize=13;
+    node [fillcolor="#e0cffc"];
+    T [label="{Jinja2 templates (Bootstrap 5)|base.html · error.html · dashboard.html\lauth/login, password\lstudents/list, form, profile\lcourses/list, form, detail\lenrollments/index\lgrades/course, transcript\lattendance/course, summary\l}"]; }
+  subgraph cluster_c { label="CONTROLLER  (controllers/ – Flask Blueprints)"; style=rounded; color="#198754"; fontsize=13;
+    node [fillcolor="#d1e7dd"];
+    AuthC [label="{AuthController|+login()\l+logout()\l+change_password()\l}"];
+    DashC [label="{DashboardController|+index()\l}"];
+    StuC [label="{StudentController|+index()\l+create()\l+edit()\l+delete()\l+profile()\l+me()\l}"];
+    CouC [label="{CourseController|+index()\l+create()\l+edit()\l+delete()\l+detail()\l}"];
+    EnrC [label="{EnrollmentController|+index()\l+register()\l+drop()\l}"];
+    GraC [label="{GradeController|+course_grades()\l+my_transcript()\l+student_transcript()\l}"];
+    AttC [label="{AttendanceController|+course_attendance()\l+my_attendance()\l+student_attendance()\l}"];
+    ACL [label="{AccessControl|+login_required()\l+roles_required()\l}", fillcolor="#badbcc"]; }
+  subgraph cluster_m { label="MODEL  (models/ – business rules + data access)"; style=rounded; color="#dc3545"; fontsize=13;
+    node [fillcolor="#f8d7da"];
+    UM [label="{UserModel|+authenticate()\l+create()\l+change_password()\l+list_by_role()\l}"];
+    SM [label="{StudentModel|+list()\l+get()\l+create()\l+update()\l+delete()\l}"];
+    CM [label="{CourseModel|+list()\l+get()\l+create()\l+update()\l+delete()\l}"];
+    EM [label="{EnrollmentModel|+enroll()\l+drop()\l+total_credits()\l+for_student()\l+for_course()\l}"];
+    GM [label="{GradeModel|+save()\l+transcript()\l+gpa()\l+for_course()\l}"];
+    AM [label="{AttendanceModel|+mark()\l+for_course_date()\l+summary_for_student()\l}"];
+    GS [label="{«interface»\lGradingStrategy|+letter()\l+points()\l}", fillcolor="#fde2e4"];
+    SS [label="{StandardScale|+letter()\l+points()\l}", fillcolor="#fde2e4"];
+    DBH [label="{Database|+get_db()\l+init_db()\l}", fillcolor="#fff3cd"]; }
+  AF [label="{AppFactory|+create_app()\l}", fillcolor="#cfe2ff"];
+  AF -> AuthC [style=dashed, label="register_blueprint"];
+  AuthC -> UM; StuC -> SM; CouC -> CM; EnrC -> EM; GraC -> GM; AttC -> AM; DashC -> GM [constraint=false];
+  ACL -> DashC [style=dotted, arrowhead=open, label="used by all controllers", constraint=false];
+  T -> AuthC [style=dashed, dir=back, label="all controllers render_template"];
+  {rank=same; AuthC StuC CouC EnrC GraC AttC DashC}
+  {rank=same; UM SM CM EM GM AM}
+  SS -> GS [arrowhead=empty, style=dashed]; GM -> GS [arrowhead=odiamond, label="strategy"];
+  {UM SM CM EM GM AM} -> DBH [style=dashed];
+}

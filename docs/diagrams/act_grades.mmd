@@ -1,0 +1,12 @@
+flowchart TD
+  A([Start]) --> B[Instructor logs in]
+  B --> C[Open own course]
+  C --> D{Owns the course?}
+  D -- no --> E[403 Forbidden] --> Z([End])
+  D -- yes --> F[Enter coursework, midterm, final per student]
+  F --> G{All values within limits?}
+  G -- no --> H[Show error per student] --> F
+  G -- yes --> I[Save grades]
+  I --> J[Compute total, letter grade]
+  J --> K[GPA updates for students]
+  K --> Z

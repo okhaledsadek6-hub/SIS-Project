@@ -1,0 +1,13 @@
+sequenceDiagram
+  actor St as Student
+  participant S as Student Information System
+  St->>S: viewAvailableCourses()
+  S-->>St: course catalogue with seats
+  St->>S: registerCourse(courseId)
+  alt accepted
+    S-->>St: "Registered successfully"
+  else rule violated (duplicate, full, credit limit)
+    S-->>St: error message
+  end
+  St->>S: dropCourse(courseId)
+  S-->>St: "Course dropped"

@@ -1,0 +1,25 @@
+digraph ARCH {
+  rankdir=TB; fontname="Helvetica"; node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled"]; edge [fontname="Helvetica", fontsize=9];
+  nodesep=0.4; ranksep=0.55;
+  Browser [label="Web Browser\nHTML5 + Bootstrap 5 (responsive)", fillcolor="#fff3cd"];
+  subgraph cluster_app { label="Flask Application  (Layered MVC architecture)"; style=rounded; color="#0d6efd"; fontsize=13;
+    Router [label="Request pipeline\nrouting · CSRF check · session", fillcolor="#e2e3e5"];
+    subgraph cluster_c { label="Controller layer (Blueprints)"; color="#198754";
+      C1 [label="Auth", fillcolor="#d1e7dd"]; C2 [label="Students", fillcolor="#d1e7dd"]; C3 [label="Courses", fillcolor="#d1e7dd"];
+      C4 [label="Enrollment", fillcolor="#d1e7dd"]; C5 [label="Grades", fillcolor="#d1e7dd"]; C6 [label="Attendance", fillcolor="#d1e7dd"]; C7 [label="Dashboard", fillcolor="#d1e7dd"];
+      AC [label="Access control\nlogin_required · roles_required", fillcolor="#d1e7dd"]; }
+    subgraph cluster_v { label="View layer"; color="#6f42c1";
+      V [label="Jinja2 templates\n(base layout + page templates)", fillcolor="#e0cffc"]; }
+    subgraph cluster_m { label="Model layer (business rules + data access)"; color="#dc3545";
+      M1 [label="UserModel", fillcolor="#f8d7da"]; M2 [label="StudentModel", fillcolor="#f8d7da"]; M3 [label="CourseModel", fillcolor="#f8d7da"];
+      M4 [label="EnrollmentModel", fillcolor="#f8d7da"]; M5 [label="GradeModel\n+ GradingStrategy", fillcolor="#f8d7da"]; M6 [label="AttendanceModel", fillcolor="#f8d7da"]; }
+  }
+  DB [label="SQLite database\n(6 tables)", shape=cylinder, fillcolor="#cfe2ff"];
+  Browser -> Router [label="HTTP request"];
+  Router -> AC; AC -> {C1 C2 C3 C4 C5 C6 C7};
+  {C1 C2 C3 C4 C5 C6 C7} -> {M1 M2 M3 M4 M5 M6} [style=invis];
+  C1 -> M1; C2 -> M2; C3 -> M3; C4 -> M4; C5 -> M5; C6 -> M6; C7 -> M5;
+  {M1 M2 M3 M4 M5 M6} -> DB [label="SQL"];
+  C4 -> V [label="render", constraint=false, style=dashed]; C5 -> V [style=dashed, constraint=false];
+  V -> Browser [label="HTML response", constraint=false, style=dashed];
+}

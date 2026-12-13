@@ -1,0 +1,12 @@
+flowchart TD
+  A([Start]) --> B[Instructor opens course attendance]
+  B --> C[Select session date]
+  C --> D{Date valid and not in future?}
+  D -- no --> E[Show error] --> C
+  D -- yes --> F[Mark each student: present / absent / late / excused]
+  F --> G[Save]
+  G --> H{Record exists for date?}
+  H -- yes --> I[Update status]
+  H -- no --> J[Insert record]
+  I --> K([End])
+  J --> K

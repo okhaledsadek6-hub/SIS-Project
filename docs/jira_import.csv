@@ -1,0 +1,19 @@
+Issue Key,Issue Type,Summary,Description,Sprint
+SIS-1,Epic,Authentication & access control,Covers FR-01..04,Sprint 1
+SIS-2,Story,As a user I can log in and out,"Covers FR-01,02",Sprint 1
+SIS-3,Story,As a user I can change my password,Covers FR-03,Sprint 1
+SIS-4,Story,As the system I restrict pages by role,Covers FR-04,Sprint 1
+SIS-5,Epic,Student management,Covers FR-05..08,Sprint 1
+SIS-6,Story,As an admin I can add / edit / delete / search students,"Covers FR-05,06,07",Sprint 1
+SIS-7,Epic,Course management,Covers FR-09..11,Sprint 2
+SIS-8,Story,As an admin I can manage courses and assign instructors,"Covers FR-09,10",Sprint 2
+SIS-9,Epic,Course registration,"Covers FR-12,13",Sprint 2
+SIS-10,Story,As a student I can register in and drop courses within the rules,"Covers FR-12,13",Sprint 2
+SIS-11,Epic,Grades & GPA,Covers FR-14..16,Sprint 3
+SIS-12,Story,As an instructor I can enter grades for my courses,"Covers FR-14,15",Sprint 3
+SIS-13,Story,As a student I can see my transcript and GPA,Covers FR-16,Sprint 3
+SIS-14,Epic,Attendance,Covers FR-17..19,Sprint 3
+SIS-15,Story,As an instructor I can record attendance,"Covers FR-17,18",Sprint 3
+SIS-16,Story,As a student I can see my attendance percentage,Covers FR-19,Sprint 3
+SIS-17,Story,Role dashboards,Covers FR-20,Sprint 4
+SIS-18,Task,"Automated and manual testing, bug fixing",Covers NFR-08,Sprint 4

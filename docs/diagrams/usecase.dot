@@ -1,0 +1,28 @@
+digraph UC {
+  rankdir=LR; fontname="Helvetica"; node [fontname="Helvetica", fontsize=11]; edge [fontname="Helvetica", fontsize=9];
+  splines=true; nodesep=0.25; ranksep=1.6;
+  node [shape=box, style="rounded,filled", fillcolor="#e8f0fe", label=""];
+  Admin [label="Admin", shape=box, fillcolor="#fff3cd", style="filled"];
+  Instructor [label="Instructor", shape=box, fillcolor="#fff3cd", style="filled"];
+  Student [label="Student", shape=box, fillcolor="#fff3cd", style="filled"];
+  subgraph cluster_sys { label="Student Information System"; style=rounded; color="#0d6efd"; fontsize=14;
+    node [shape=ellipse, style=filled, fillcolor="#e8f0fe"];
+    UC1 [label="UC1 Login / Logout"]; UC2 [label="UC2 Change password"];
+    UC3 [label="UC3 Manage students\n(add, edit, delete, search)"];
+    UC4 [label="UC4 Manage courses"]; UC5 [label="UC5 Assign instructor"];
+    UC6 [label="UC6 Register student\nin course"]; UC7 [label="UC7 Register / drop\nown course"];
+    UC8 [label="UC8 Enter grades"]; UC9 [label="UC9 View transcript & GPA"];
+    UC10 [label="UC10 Record attendance"]; UC11 [label="UC11 View attendance summary"];
+    UC12 [label="UC12 View dashboard"]; UC13 [label="UC13 View course roster"];
+    UC14 [label="Validate rules\n(capacity, credits,\nduplicates)", fillcolor="#f8f9fa"];
+    UC15 [label="Authenticate", fillcolor="#f8f9fa"];
+  }
+  Admin -> {UC1 UC2 UC3 UC4 UC6 UC12 UC13} [arrowhead=none];
+  Instructor -> {UC1 UC2 UC8 UC10 UC12 UC13} [arrowhead=none];
+  Student -> {UC1 UC2 UC7 UC9 UC11 UC12} [arrowhead=none];
+  UC4 -> UC5 [style=dashed, label="«include»"];
+  UC6 -> UC14 [style=dashed, label="«include»"];
+  UC7 -> UC14 [style=dashed, label="«include»"];
+  UC1 -> UC15 [style=dashed, label="«include»"];
+  Admin -> UC9 [arrowhead=none, style=dotted, constraint=false];
+}

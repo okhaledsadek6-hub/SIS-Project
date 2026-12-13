@@ -1,0 +1,26 @@
+sequenceDiagram
+  actor St as Student
+  participant V as View (enrollments/index.html)
+  participant C as EnrollmentController
+  participant AC as AccessControl
+  participant M as EnrollmentModel
+  participant DB as SQLite
+  St->>V: click "Register"
+  V->>C: POST /enrollment/register (course_id, csrf)
+  C->>AC: roles_required(student, admin)
+  AC-->>C: authorised
+  C->>M: enroll(student_id, course_id)
+  M->>DB: SELECT course + enrolled count
+  DB-->>M: course row
+  M->>DB: SELECT duplicate enrollment
+  M->>M: check capacity and 18-credit limit
+  alt rules satisfied
+    M->>DB: INSERT enrollment + empty grade row
+    DB-->>M: ok
+    M-->>C: enrollment id
+    C-->>V: flash success, redirect
+  else violation
+    M-->>C: raise ValueError(message)
+    C-->>V: flash danger, redirect
+  end
+  V-->>St: updated page

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Attendance – {{ student.full_name }}</h3>
+<div class="table-responsive"><table class="table bg-white">
+<thead><tr><th>Course</th><th>Sessions</th><th>Present</th><th>Late</th><th>Excused</th><th>Absent</th><th>Attendance</th></tr></thead>
+<tbody>{% for r in rows %}<tr><td>{{ r.code }} – {{ r.title }}</td><td>{{ r.sessions }}</td><td>{{ r.present }}</td><td>{{ r.late }}</td><td>{{ r.excused }}</td><td>{{ r.absent }}</td>
+<td>{% if r.percentage is none %}—{% else %}<span class="badge {{ 'bg-success' if r.percentage >= 75 else 'bg-danger' }}">{{ r.percentage }}%</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="text-center text-muted">No courses.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}
